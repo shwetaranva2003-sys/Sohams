@@ -1,0 +1,273 @@
+@font-face {
+  font-family: title;
+  src: url("/public/assets/fonts/AlohaMagazine-DemoVersion-Thin.otf");
+ 
+}
+
+
+@font-face {
+  font-family: Oswald;
+  src: url("/public/assets/fonts/Oswald/static/Oswald-Light.ttf");
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url("/public/assets/fonts/Montserrat/static/Montserrat-Regular.ttf");
+}
+
+@font-face {
+  font-family: WindSong;
+  /* src: url("/public/assets/fonts/WindSong/WindSong/WindSong-Regular.ttf"); */
+  src: url("/public/assets/fonts/_TheWeddingSignature-Regular.ttf");
+}
+
+
+@font-face {
+  font-family: Waterfall;
+  /* src: url("/public/assets/fonts/Waterfall/Waterfall-Regular.ttf"); */
+  src: url("/public/assets/fonts/_TheWeddingSignature-Regular.ttf");
+}
+
+
+@font-face {
+  font-family: Playfair Display;
+  /* src: url("/public/assets/fonts/Playfair Display/static/PlayfairDisplay-Regular.ttf"); */
+  src: url("/public/assets/fonts/_Garamond\ Regular.ttf");
+}
+
+
+
+/* @font-face {
+  font-family: Inter;
+  src: url("/public/assets/fonts/Inter/static/Inter_18pt-Regular.ttf");
+}*/
+
+/* .inter {
+  font-family: Inter;
+}  */
+
+
+.PlayfairDisplay {
+  font-family: Playfair Display;
+}
+
+.waterfall {
+  font-family: Waterfall;
+}
+
+.montserrat {
+      font-family: Montserrat;
+}
+
+
+.windsong {
+  font-family: WindSong;
+}
+
+.title {
+  font-family: title;
+}
+
+
+.oswald {
+      font-family: Oswald;
+    }   
+
+html {
+  scroll-behavior: smooth;
+}
+   
+
+
+
+/* .fancy-btn {
+  display: inline-block;
+  padding: 0.30rem 0.7rem;
+  border-radius: 50px;
+  border: 1px solid #333333;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #333333;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.5s ease;
+  z-index: 1;
+}
+
+.fancy-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #333333;
+  border-radius: 50px;
+  transition: all 0.5s ease;
+  z-index: -1;
+}
+
+.fancy-btn:hover::before {
+  transform: scale(0);
+}
+
+.fancy-btn:hover {
+  background: transparent;
+  color: #333333;
+} */
+
+/*2 */
+/* .fancy-btn2 {
+  display: inline-block;
+  padding: 0.30rem 0.7rem;
+  border-radius: 50px;
+  border: 1px solid #877d6f;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #877d6f;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.5s ease;
+  z-index: 1;
+}
+
+.fancy-btn2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #877d6f;
+  border-radius: 50px;
+  transition: all 0.5s ease;
+  z-index: -1;
+}
+
+.fancy-btn2:hover::before {
+  transform: scale(0);
+}
+
+.fancy-btn2:hover {
+  background: transparent;
+  color: #877d6f;
+} */
+
+/* 1 */
+/* .fancy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 35px;
+  border: 1px solid #333333;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  font-size: 14px;
+  cursor: pointer;
+  background: #333333;  
+  color: #ffffff;      
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.4s ease;
+  z-index: 1;
+}
+
+.fancy-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff; 
+  border-radius: 50px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.fancy-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.fancy-btn:hover {
+  color: #333333; 
+} */
+
+/* 2 */
+/* .fancy-btn2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 35px;
+  border: 1px solid #877d6f;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #877d6f;  
+  color: #ffffff;      
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.4s ease;
+  z-index: 1;
+}
+
+.fancy-btn2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff; 
+  border-radius: 50px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.fancy-btn2:hover::before {
+  transform: scaleX(1);
+}
+
+.fancy-btn2:hover {
+  color: #877d6f; 
+} */
+
+/*3 */
+/* .fancy-btn3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 40px;
+  border: 1px solid #333333;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  color: #333333;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.4s ease;
+  z-index: 1;
+}
+
+.fancy-btn3:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #333333;
+  border-radius: 50px;
+  transform: scaleX(0); 
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.fancy-btn3:hover::before {
+  transform: scaleX(1);
+}
+
+.fancy-btn3:hover {
+  color: #ffffff;
+} */

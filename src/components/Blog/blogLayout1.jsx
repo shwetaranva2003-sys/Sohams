@@ -1,0 +1,515 @@
+import React, { useState, useRef, useEffect } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import { FaPlusCircle, FaMinusCircle } from "react-icons/fa";
+import { SlMinus, SlPlus } from "react-icons/sl";
+import "../../components/font.css";
+
+const BlogLayout1 = () => {
+
+  const generateId = () => {
+    if (typeof crypto !== "undefined" && crypto.randomUUID) {
+      return crypto.randomUUID();
+    }
+    return Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+  };
+
+  const [title, setTitle] = useState("");
+  const [startDate, setStartDate] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const headingOptions = ["h1", "h2", "h3", "h4", "h5", "h6"];
+
+  // ===== SEO META STATE =====
+  const [slug, setSlug] = useState("");
+  const [metaTitle, setMetaTitle] = useState("");
+  const [metaDescription, setMetaDescription] = useState("");
+  const [keywords, setKeywords] = useState("");
+  const [coverThumb, setCoverThumb] = useState(null);
+  const coverInputRef = useRef(null);
+
+  // Main Section Heading
+  const [mainTitle, setMainTitle] = useState("");
+  const [mainHeadingLevel, setMainHeadingLevel] = useState("h2");
+
+  // Sections
+  const [sections, setSections] = useState([
+    {
+      id: generateId(),
+      title: "",
+      headingLevel: "h2",
+      blocks: [{ id: generateId(), text: "" }],
+      image: null,
+    },
+  ]);
+
+  const [activeSectionId, setActiveSectionId] = useState(null);
+  const wrapperRef = useRef(null);
+
+  // ===== LOGGING TAGS =====
+    useEffect(() => {
+      console.log("Main Heading Tag:", mainHeadingLevel);
+    }, [mainHeadingLevel]);
+  
+    useEffect(() => {
+      sections.forEach((section) => {
+        console.log(`Section ${section.id} Heading Tag:`, section.headingLevel);
+      });
+    }, [sections]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+        setActiveSectionId(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const getAllowedSectionHeadings = () => {
+    const mainIndex = headingOptions.indexOf(mainHeadingLevel);
+    return headingOptions.slice(mainIndex);
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file && file.type === "image/webp") {
+      setImagePreview(URL.createObjectURL(file));
+    } else {
+      alert("Please upload a .webp image.");
+    }
+  };
+
+  const addSection = () => {
+    setSections([
+      ...sections,
+      {
+        id: generateId(),
+        title: "",
+        headingLevel: getAllowedSectionHeadings()[0],
+        blocks: [{ id: generateId(), text: "" }],
+        image: null,
+      },
+    ]);
+  };
+
+  const removeSection = (id) => {
+    if (sections.length > 1) {
+      setSections(sections.filter((section) => section.id !== id));
+    }
+  };
+
+  const updateSection = (id, field, value) => {
+    setSections(
+      sections.map((s) => (s.id === id ? { ...s, [field]: value } : s))
+    );
+  };
+
+  const handleSectionImage = (id, file) => {
+    if (file && file.type === "image/webp") {
+      const imageUrl = URL.createObjectURL(file);
+      updateSection(id, "image", imageUrl);
+    } else {
+      alert("Please upload a .webp image.");
+    }
+  };
+
+  const addBlock = (sectionId, blockId) => {
+    setSections(
+      sections.map((section) => {
+        if (section.id !== sectionId) return section;
+        const index = section.blocks.findIndex((b) => b.id === blockId);
+        const newBlocks = [...section.blocks];
+        newBlocks.splice(index + 1, 0, { id: generateId(), text: "" });
+        return { ...section, blocks: newBlocks };
+      })
+    );
+  };
+
+  const removeBlock = (sectionId, blockId) => {
+    setSections(
+      sections.map((section) => {
+        if (section.id !== sectionId) return section;
+        if (section.blocks.length === 1) return section;
+        return {
+          ...section,
+          blocks: section.blocks.filter((b) => b.id !== blockId),
+        };
+      })
+    );
+  };
+
+  const updateBlock = (sectionId, blockId, value) => {
+    setSections(
+      sections.map((section) =>
+        section.id === sectionId
+          ? {
+              ...section,
+              blocks: section.blocks.map((b) =>
+                b.id === blockId ? { ...b, text: value } : b
+              ),
+            }
+          : section
+      )
+    );
+  };
+
+  // ===== SEO IMAGE HANDLER =====
+  const handleCoverThumb = (file) => {
+    if (file && file.type === "image/webp") {
+      setCoverThumb(URL.createObjectURL(file));
+    } else {
+      alert("Please upload a .webp image.");
+    }
+  };
+
+  // ===== SAVE & CANCEL =====
+  const handleSave = () => {
+    const finalData = {
+      blogTitle: title,
+      publishDate: startDate,
+      heroImage: imagePreview,
+      mainHeading: {
+        text: mainTitle,
+        level: mainHeadingLevel,
+      },
+      contentSections: sections,
+      seo: {
+        slug,
+        metaTitle,
+        metaDescription,
+        keywords,
+        coverThumbnail: coverThumb,
+      },
+    };
+
+    console.log("Saving Blog Data:", finalData);
+    alert("Blog saved! Check console for data.");
+  };
+
+  const handleCancel = () => {
+    if (window.confirm("Discard all changes?")) {
+      setTitle("");
+      setStartDate(null);
+      setImagePreview(null);
+      setMainTitle("");
+      setSlug("");
+      setMetaTitle("");
+      setMetaDescription("");
+      setKeywords("");
+      setCoverThumb(null);
+      setSections([
+        {
+          id: generateId(),
+          title: "",
+          headingLevel: "h2",
+          blocks: [{ id: generateId(), text: "" }],
+          image: null,
+        },
+      ]);
+    }
+  };
+
+  return (
+    <div>
+      <br />
+      <div className="bg-[#FAFAFA] pt-[12%] lg:pt-[5%] 2xl:pt-[6%] pb-20">
+        <div className="mx-[3%] lg:mx-[8%]">
+          <div ref={wrapperRef} className="text-right">
+
+            {/* ===== BLOG TITLE ===== */}
+            <h1
+              className="title text-xl md:text-3xl 2xl:text-4xl capitalize"
+              style={{ letterSpacing: "2px" }}
+            >
+              <input
+                type="text"
+                placeholder="Enter Blog Title Here..."
+                value={title}
+                onChange={(e) => {
+                  const maxChars = 100; 
+                  if (e.target.value.length <= maxChars) {
+                    setTitle(e.target.value);
+                  }
+                }}
+                className="w-full bg-transparent text-right capitalize border-none outline-none placeholder:text-gray-400 py-2"
+              />
+            </h1>
+
+            <p className="text-sm text-gray-500 text-right mt-1">
+              {title.length} / 100
+            </p>
+
+
+
+            {/* ===== DATE PICKER ===== */}
+            <style>
+              {`
+                .react-datepicker__day--selected,
+                .react-datepicker__day--keyboard-selected {
+                  background-color: #877D6F !important;
+                  color: white !important;
+                }
+
+                .react-datepicker__day--selected:hover {
+                  background-color: #877D6F !important;
+                }
+              `}
+            </style>
+
+            <div className="my-4">
+              <DatePicker
+                selected={startDate}
+                onChange={(date) => setStartDate(date)}
+                dateFormat="dd/MM/yyyy"
+                placeholderText="Select Date"
+                className="bg-transparent outline-none cursor-pointer text-right"
+                popperPlacement="bottom-end"
+              />
+            </div>
+
+            {/* ===== HERO IMAGE ===== */}
+            <div
+              onClick={() => fileInputRef.current.click()}
+              className="mt-8 w-full h-[280px] sm:h-[350px] md:h-[420px] lg:h-[500px] border-2 border-dashed border-gray-300 rounded-[40px] flex items-center justify-center bg-white cursor-pointer hover:bg-gray-50 transition relative overflow-hidden"
+            >
+              {imagePreview ? (
+                <img src={imagePreview} alt="Hero" className="w-full h-full object-cover" />
+              ) : (
+                <div className="flex flex-col items-center text-center px-4">
+                  <svg width="60" height="60" viewBox="0 0 24 24" fill="none" className="mb-2">
+                    <rect x="2" y="4" width="16" height="13" rx="2" stroke="black" strokeWidth="1.5" />
+                    <circle cx="6.5" cy="8.5" r="1.5" fill="black" />
+                    <path d="M2 13L6 9L11 14L14 11L18 15" stroke="black" strokeWidth="1.5" />
+                    <circle cx="17" cy="17" r="6" fill="white" stroke="black" strokeWidth="1.5" />
+                    <path d="M17 14V20M14 17H20" stroke="black" strokeWidth="1.5" />
+                  </svg>
+                  <p className="text-gray-700 font-medium">Upload Webp image only</p>
+                </div>
+              )}
+              <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" accept="image/webp" />
+            </div>
+
+            {/* ===== MAIN SECTION HEADING ===== */}
+            <div className="title capitalize my-10 flex flex-col gap-3" style={{ letterSpacing: "2px" }}>
+              <textarea
+                placeholder="Section Heading..."
+                value={mainTitle}
+                onChange={(e) => setMainTitle(e.target.value)}
+                rows={1}
+                className="w-full bg-transparent outline-none resize-none font-bold text-2xl text-left"
+              />
+              <select
+                value={mainHeadingLevel}
+                onChange={(e) => setMainHeadingLevel(e.target.value)}
+                className="border border-gray-300 rounded px-1 py-1 w-fit text-xs self-start"
+              >
+                {headingOptions.map((h) => (
+                  <option key={h} value={h}>{h.toUpperCase()}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* ===== DYNAMIC SECTIONS ===== */}
+            {sections.map((section) => {
+              const allowedHeadings = getAllowedSectionHeadings();
+              const isActive = activeSectionId === section.id;
+
+              return (
+                <div key={section.id} className="relative pb-10" onClick={() => setActiveSectionId(section.id)}>
+                  <div
+                    className={`p-8 text-left bg-[#FAFAFA] relative transition-all duration-200 ${
+                      isActive ? "border border-gray-400 shadow-md" : "border border-transparent"
+                    }`}
+                  >
+                    <div className="absolute right-3 top-3 flex gap-1">
+                      <button onClick={addSection} className="hover:scale-110 transition-transform text-[#877D6F]">
+                        <FaPlusCircle size={23} />
+                      </button>
+                      {sections.length > 1 && (
+                        <button onClick={() => removeSection(section.id)} className="hover:scale-110 transition-transform text-[#877D6F]">
+                          <FaMinusCircle size={23} />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-2 mb-2">
+                      <input
+                        type="text"
+                        placeholder="Add Title..."
+                        value={section.title}
+                        onChange={(e) => updateSection(section.id, "title", e.target.value)}
+                        className="w-full bg-transparent outline-none font-semibold text-[14px] md:text-xl lg:text-[16px] 2xl:text-2xl"
+                      />
+                      <select
+                        value={section.headingLevel}
+                        onChange={(e) => updateSection(section.id, "headingLevel", e.target.value)}
+                        className="border border-gray-300 rounded px-1 py-1 text-xs w-fit"
+                      >
+                        {allowedHeadings.map((h) => (
+                          <option key={h} value={h}>{h.toUpperCase()}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {section.blocks.map((block) => (
+                      <div key={block.id} className="relative mb-3">
+                        <textarea
+                          placeholder="Start writing..."
+                          value={block.text}
+                          onChange={(e) => updateBlock(section.id, block.id, e.target.value)}
+                          className={`w-full bg-transparent outline-none text-gray-600 text-[14px] md:text-xl lg:text-[16px] 2xl:text-2xl min-h-[110px] resize-none p-2 transition-all ${
+                            isActive ? "border border-gray-400" : "border border-transparent"
+                          }`}
+                        />
+                        <div className="absolute right-0 top-2 pr-2 flex gap-2">
+                          <button onClick={() => addBlock(section.id, block.id)} className="hover:scale-110 transition-transform">
+                            <SlPlus size={17} />
+                          </button>
+                          {section.blocks.length > 1 && (
+                            <button onClick={() => removeBlock(section.id, block.id)} className="hover:scale-110 transition-transform">
+                              <SlMinus size={17} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Section Image */}
+                  <div className="mt-4 flex flex-col w-full">
+                    {section.image && (
+                      <div className="mb-4 w-full">
+                        <img src={section.image} alt="Section" className="w-full h-auto max-h-[500px] rounded-xl object-cover shadow-sm" />
+                      </div>
+                    )}
+                    <div className="mb-4 flex flex-col w-full">
+                      <div className="flex justify-end">
+                        <input
+                          type="file"
+                          id={`file-${section.id}`}
+                          className="hidden"
+                          accept="image/webp"
+                          onChange={(e) => handleSectionImage(section.id, e.target.files[0])}
+                        />
+                        <label
+                          htmlFor={`file-${section.id}`}
+                          className="flex items-center gap-2 cursor-pointer border border-gray-300 px-4 py-1 rounded-lg shadow-sm hover:bg-gray-50 transition-all"
+                        >
+                          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                            <rect x="2" y="4" width="16" height="13" rx="2" stroke="black" strokeWidth="1.5" />
+                            <circle cx="6.5" cy="8.5" r="1.5" fill="black" />
+                            <path d="M2 13L6 9L11 14L14 11L18 15" stroke="black" strokeWidth="1.5" />
+                            <circle cx="17" cy="17" r="6" fill="white" stroke="black" strokeWidth="1.5" />
+                            <path d="M17 14V20M14 17H20" stroke="black" strokeWidth="1.5" />
+                          </svg>
+                          <span className="text-sm font-semibold">
+                            {section.image ? "Replace" : "Add"}
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* ================= META SECTION ============== */}
+            <div className="mt-14 border-t border-gray-400 pt-12">
+              <h3 className="text-lg font-semibold mb-6 text-left tracking-wide">
+                Meta data
+              </h3>
+
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_450px] gap-10 items-start">
+
+                <div className="flex flex-col gap-5 text-left">
+                  <input
+                    type="text"
+                    placeholder="Slug"  //(example: best-ai-tools-2025)
+                    value={slug}
+                    onChange={(e) => setSlug(e.target.value)}
+                    className="w-full bg-transparent border border-gray-300 rounded-md px-3 py-2 outline-none"
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Meta Title"
+                    value={metaTitle}
+                    onChange={(e) => setMetaTitle(e.target.value)}
+                    className="w-full bg-transparent border border-gray-300 rounded-md px-3 py-2 outline-none"
+                  />
+
+                  <textarea
+                    placeholder="Meta Description"
+                    value={metaDescription}
+                    onChange={(e) => setMetaDescription(e.target.value)}
+                    rows={3}
+                    className="w-full bg-transparent border border-gray-300 rounded-md px-3 py-2 outline-none resize-none"
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Keywords" 
+                    value={keywords}
+                    onChange={(e) => setKeywords(e.target.value)}
+                    className="w-full bg-transparent border border-gray-300 rounded-md px-3 py-2 outline-none"
+                  />
+                </div>
+
+                <div
+                  onClick={() => coverInputRef.current.click()}
+                  className="w-full h-[300px] border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center bg-white cursor-pointer hover:bg-gray-50 transition relative overflow-hidden"
+                >
+                  {coverThumb ? (
+                    <img src={coverThumb} alt="Cover Thumbnail" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="flex flex-col items-center text-center px-4">
+                      <svg width="50" height="50" viewBox="0 0 24 24" fill="none" className="mb-2">
+                        <rect x="2" y="4" width="16" height="13" rx="2" stroke="black" strokeWidth="1.5" />
+                        <circle cx="6.5" cy="8.5" r="1.5" fill="black" />
+                        <path d="M2 13L6 9L11 14L14 11L18 15" stroke="black" strokeWidth="1.5" />
+                        <circle cx="17" cy="17" r="6" fill="white" stroke="black" strokeWidth="1.5" />
+                        <path d="M17 14V20M14 17H20" stroke="black" strokeWidth="1.5" />
+                      </svg>
+                      <p className="text-gray-600 text-sm font-medium">
+                        Upload Cover Thumbnail (webp)
+                      </p>
+                    </div>
+                  )}
+                  <input
+                    ref={coverInputRef}
+                    type="file"
+                    className="hidden"
+                    accept="image/webp"
+                    onChange={(e) => handleCoverThumb(e.target.files[0])}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* ===== SAVE & CANCEL BUTTONS ===== */}
+            <div className="mt-16 flex justify-end gap-5 pt-10">
+              <button
+                onClick={handleCancel}
+                className="cancel_btn px-6 py-1.5 rounded-full border border-gray-400 text-gray-600 font-medium transition-all active:scale-95"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleSave}
+                className="done_btn px-8 py-1.5 rounded-full bg-[#877D6F] text-white font-bold shadow-md transition-all active:scale-95"
+              >
+                Save
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BlogLayout1;
