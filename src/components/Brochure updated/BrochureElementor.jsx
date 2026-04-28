@@ -619,7 +619,7 @@ const BrochureElementor = () => {
                   />
                 </div>
 
-                <div className="absolute -mt-2 right-0 transform z-10 w-full">
+                <div className="absolute -mt-3 right-0 transform z-10 w-full">
                   <input
                     type="text"
                     spellCheck={false}
@@ -629,7 +629,7 @@ const BrochureElementor = () => {
                     onFocus={() => setActiveField("location")}
                     onBlur={() => setActiveField(null)}
                     maxLength={20}
-                    className="w-full mx-auto windsong italic text-5xl text-gray-900 text-right outline-none bg-transparent border-b border-t-0 border-r-0 border-l-0 border-b-transparent focus:border-b-black duration-300 focus:ring-0 focus:outline-none"
+                    className="windsong w-full mx-auto text-7xl text-gray-900 text-right outline-none bg-transparent border-b border-t-0 border-r-0 border-l-0 border-b-transparent focus:border-b-black duration-300 focus:ring-0 focus:outline-none"
                   />
                   {activeField === "location" && (
                     <p className="text-xs text-gray-500 text-right">
@@ -666,10 +666,10 @@ const BrochureElementor = () => {
                   className="print-page bg-[#f8f7f6] shadow-md w-[210mm] min-h-[297mm] relative p-12"
                 >
                   <div>
-                    <p className="text-3xl PlayfairDisplay italic text-gray-800 leading-tight">
+                    <p className="EBGaramond text-3xl text-gray-800 leading-tight">
                       The
                     </p>
-                    <h2 className="text-4xl PlayfairDisplay text-gray-800 uppercase mt-2">
+                    <h2 className="PlayfairDisplay text-4xl text-gray-800 uppercase mt-2">
                       AMENITIES
                     </h2>
                   </div>
@@ -696,10 +696,10 @@ const BrochureElementor = () => {
                   >
                     {pageIndex === 0 && (
                       <div>
-                        <p className="text-3xl PlayfairDisplay italic text-gray-800 leading-tight">
+                        <p className="EBGaramond text-3xl text-gray-800 leading-tight">
                           The
                         </p>
-                        <h2 className="text-4xl PlayfairDisplay text-gray-800 uppercase mt-2">
+                        <h2 className="PlayfairDisplay text-4xl text-gray-800 uppercase mt-2">
                           AMENITIES
                         </h2>
                       </div>
@@ -808,10 +808,10 @@ const BrochureElementor = () => {
             {/* ═══ PAGE 3 ═══ */}
             <div className="print-page bg-[#f8f7f6] w-[210mm] min-h-[297mm] p-12 pt-20 flex flex-col items-start shadow-md relative overflow-hidden">
               <div className="mb-8 ml-1">
-                <h1 className="text-3xl PlayfairDisplay italic text-gray-800 leading-tight">
+                <h1 className="EBGaramond text-3xl text-gray-800 leading-tight">
                   The
                 </h1>
-                <h2 className="text-4xl PlayfairDisplay text-gray-800 uppercase mt-2">
+                <h2 className="PlayfairDisplay text-4xl text-gray-800 uppercase mt-2">
                   Villa
                 </h2>
               </div>
@@ -976,7 +976,7 @@ const BrochureElementor = () => {
                     onFocus={() => setActiveField("poolTitle")}
                     onBlur={() => setActiveField(null)}
                     maxLength={20}
-                    className="waterfall italic text-6xl text-gray-900 bg-transparent outline-none text-right max-w-[90%] border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
+                    className="waterfall text-7xl text-gray-900 bg-transparent outline-none text-right max-w-[90%] border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
                   />
                   {activeField === "poolTitle" && (
                     <p className="text-xs text-gray-500">
@@ -1044,7 +1044,7 @@ const BrochureElementor = () => {
                   onFocus={() => setActiveField("theTitle")}
                   onBlur={() => setActiveField(null)}
                   maxLength={10}
-                  className="text-3xl italic PlayfairDisplay text-gray-800 bg-transparent leading-tight outline-none max-w-[60%] 
+                  className="EBGaramond text-3xl text-gray-800 bg-transparent leading-tight outline-none max-w-[60%] 
                   border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
                 />
                 {activeField === "theTitle" && (
@@ -1060,7 +1060,7 @@ const BrochureElementor = () => {
                   onFocus={() => setActiveField("livingTitle")}
                   onBlur={() => setActiveField(null)}
                   maxLength={15}
-                  className="text-4xl PlayfairDisplay tracking-widest text-gray-800 uppercase bg-transparent outline-none max-w-[90%] 
+                  className="PlayfairDisplay text-4xl tracking-widest text-gray-800 uppercase bg-transparent outline-none max-w-[90%] 
                   border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
                 />
                 {activeField === "livingTitle" && (
@@ -1139,11 +1139,11 @@ const BrochureElementor = () => {
             {/* ═══ PAGE 7 ═══ */}
             <div className="print-page bg-[#f8f7f6] shadow-md w-[210mm] min-h-[297mm] relative p-12">
               <div className="w-full h-full flex flex-col relative pt-10 px-1">
-                <div className="absolute top-0 right-1 z-20 flex flex-col items-end">
+                <div className="absolute top-4 right-1 z-20 flex flex-col items-end">
                   <input
                     type="text"
                     spellCheck={false}
-                    placeholder="Kitchen & Dining "
+                    placeholder="Kitchen & Dining..."
                     value={formData.kitchenTitle || ""}
                     onChange={(e) =>
                       handleChange("kitchenTitle", e.target.value)
@@ -1151,7 +1151,7 @@ const BrochureElementor = () => {
                     onFocus={() => setActiveField("kitchenTitle")}
                     onBlur={() => setActiveField(null)}
                     maxLength={20}
-                    className="waterfall italic text-6xl text-gray-900 bg-transparent outline-none text-right max-w-[90%] border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
+                    className="waterfall text-7xl text-gray-900 bg-transparent outline-none text-right max-w-[90%] border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
                   />
                   {activeField === "kitchenTitle" && (
                     <p className="text-xs text-gray-500">
@@ -1194,7 +1194,7 @@ const BrochureElementor = () => {
                     onFocus={() => setActiveField("TheBedTitle")}
                     onBlur={() => setActiveField(null)}
                     maxLength={10}
-                    className="text-3xl PlayfairDisplay italic text-gray-800 leading-tight mt-2 bg-transparent outline-none w-fit border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
+                    className="EBGaramond text-3xl text-gray-800 leading-tight mt-2 bg-transparent outline-none w-fit border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
                   />
                   {activeField === "TheBedTitle" && (
                     <p className="text-xs text-gray-500">
@@ -1431,15 +1431,15 @@ const BrochureElementor = () => {
                     }
                     onFocus={() => setActiveField("CommonAreas")}
                     onBlur={() => setActiveField(null)}
-                    maxLength={13}
-                    className="text-[50px] waterfall italic text-gray-800 -ml-6 pr-6 bg-transparent outline-none w-auto min-w-[350px] max-w-[800px] border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
+                    maxLength={14}
+                    className="waterfall text-7xl text-gray-800 -ml-6 p-1 bg-transparent outline-none w-auto min-w-[350px] max-w-[800px] border border-transparent focus:ring-0 focus:border-black transition-all duration-300"
                     style={{
-                      width: `${Math.max(200, (formData.CommonAreas?.length || 15) * 22)}px`,
+                      width: `${Math.max(200, (formData.CommonAreas?.length || 14) * 22)}px`,
                     }}
                   />
                   {activeField === "CommonAreas" && (
                     <p className="absolute left-72 -bottom-5 text-xs text-gray-500 whitespace-nowrap">
-                      {(formData.CommonAreas || "").length}/13
+                      {(formData.CommonAreas || "").length}/14
                     </p>
                   )}
                   <div className="flex-1 h-[1px] bg-gray-400"></div>
@@ -1687,7 +1687,7 @@ const BrochureElementor = () => {
               <div className="w-full h-full flex flex-col relative pt-10 px-8">
                 <div className="absolute top-10 right-12 z-20 flex items-center justify-end w-full">
                   <div className="flex-1 h-[1px] bg-gray-400"></div>
-                  <span className="waterfall italic text-6xl text-gray-800 pl-6">
+                  <span className="waterfall text-8xl text-gray-800 pl-6">
                     About Zorba
                   </span>
                 </div>
@@ -1781,10 +1781,10 @@ const BrochureElementor = () => {
                 </div>
                 <div className="absolute bottom-3 items-center space-y-32">
                   <div className="text-center">
-                    <span className="waterfall text-4xl italic block">
+                    <span className="waterfall text-8xl block">
                       Indulge in the extraordinary;
                     </span>
-                    <span className="waterfall text-3xl italic block">
+                    <span className="waterfall text-7xl block">
                       life's too short for ordinary
                     </span>
                   </div>

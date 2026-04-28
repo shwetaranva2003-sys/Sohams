@@ -18,21 +18,27 @@
 @font-face {
   font-family: WindSong;
   /* src: url("/public/assets/fonts/WindSong/WindSong/WindSong-Regular.ttf"); */
-  src: url("/public/assets/fonts/_TheWeddingSignature-Regular.ttf");
+  src: url("/public/assets/fonts/wedding/TheWeddingSignature-Regular.ttf");
 }
 
 
 @font-face {
   font-family: Waterfall;
   /* src: url("/public/assets/fonts/Waterfall/Waterfall-Regular.ttf"); */
-  src: url("/public/assets/fonts/_TheWeddingSignature-Regular.ttf");
+  src: url("/public/assets/fonts/wedding/TheWeddingSignature-Regular.ttf");
 }
 
 
 @font-face {
   font-family: Playfair Display;
   /* src: url("/public/assets/fonts/Playfair Display/static/PlayfairDisplay-Regular.ttf"); */
-  src: url("/public/assets/fonts/_Garamond\ Regular.ttf");
+  src: url("/public/assets/fonts/garamond/static/EBGaramond-Regular.ttf");
+}
+
+@font-face {
+  font-family: EBGaramond;
+  /* src: url("/public/assets/fonts/Playfair Display/static/PlayfairDisplay-Regular.ttf"); */
+  src: url("/public/assets/fonts/garamond/static/EBGaramond-Italic.ttf");
 }
 
 
@@ -46,6 +52,10 @@
   font-family: Inter;
 }  */
 
+
+.EBGaramond {
+    font-family: EBGaramond;
+}
 
 .PlayfairDisplay {
   font-family: Playfair Display;
