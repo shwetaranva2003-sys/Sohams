@@ -159,7 +159,8 @@ useEffect(() => {
 
               <div className="absolute top-6 right-6">
                 <img 
-                  src="./assets/logo.png" 
+                  // src="./assets/logo.png" 
+                  src="https://imagedelivery.net/1KyJN6DqRSgEbKUMt_Oskw/6ced36d8-b8ff-4f01-aaa8-c3b572f35a00/public" 
                   alt="Logo" 
                   className="h-48" 
                 />

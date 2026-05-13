@@ -27,7 +27,8 @@ import HotelBrochureElementor from "./components/Zorba/HotelBrochureElementor";
 import ItineraryPdf from "./components/Zorba/ItineraryPdf";
 import ItineraryPdfElementor from "./components/Zorba/ItineraryPdfElementor";
 // import BrochureElementor from "./components/Updated brochure/BrochureElementor";
-import BrochureElementor from "./components/Brochure updated/BrochureElementor";
+import BrochureElementor from "./components/ZorbaBrochure/BrochureElementor";
+import BrochurePDF from "./components/Brochure updated/BrochurePDF";
 
 //soham web-
 import HomePage from "./components/HomePage/HomePage";
@@ -78,6 +79,7 @@ function App() {
           <Route path="/BlogElementor1" element={<BlogElementor1 />} />
           <Route path="/QuickBrochure" element={<QuickBrochure />} />
           <Route path="/BrochureElementor" element={<BrochureElementor />} />
+          <Route path="/BrochurePDF" element={<BrochurePDF />} />
           <Route path="/Property" element={<Property />} />
           <Route path="/HotelBrochurePdf" element={<HotelBrochurePdf />} />
           <Route path="/HotelBrochureElementor" element={<HotelBrochureElementor />} />
